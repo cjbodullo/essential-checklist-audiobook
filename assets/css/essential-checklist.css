@@ -1,0 +1,576 @@
+/* =========================================================================
+ * Essential Checklist — Babylist-style editorial article
+ * Scoped under .ecl-shell
+ * ========================================================================= */
+
+.ecl-shell {
+    --ecl-max-width: 1200px;
+    --ecl-sidebar-width: 25%;
+    --ecl-main-width: 75%;
+    --ecl-text: #1a1a1a;
+    --ecl-text-muted: #5c5c5c;
+    --ecl-link: #0d8f8a;
+    --ecl-link-hover: #0a6f6b;
+    --ecl-border: #e8e8e8;
+    --ecl-bg: #ffffff;
+    --ecl-toc-bg: #f7f7f7;
+    --ecl-teal: #0d8f8a;
+    --ecl-teal-dark: #0a6f6b;
+    --ecl-grey: #6b7280;
+    --ecl-grey-light: #9ca3af;
+
+    max-width: var(--ecl-max-width);
+    margin: 0 auto;
+    font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ecl-text);
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.ecl-shell *,
+.ecl-shell *::before,
+.ecl-shell *::after {
+    box-sizing: border-box;
+}
+
+.ecl-shell.ecl-empty {
+    padding: 1rem;
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    color: #92400e;
+    font-size: 1rem;
+}
+
+/* ===== Page wrapper ===== */
+.ecl-shell .ecl-doc-wrap {
+    margin: 0;
+}
+
+.ecl-shell .ecl-doc-paper {
+    background: var(--ecl-bg);
+    padding: 0;
+}
+
+/* ===== Article ===== */
+.ecl-shell .ecl-article {
+    padding: 0 0 48px;
+}
+
+/* Header — like Babylist hero */
+.ecl-shell .ecl-article-header {
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--ecl-border);
+}
+
+.ecl-shell .ecl-kicker {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ecl-link);
+}
+
+.ecl-shell .ecl-title {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 5vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ecl-text);
+    letter-spacing: -0.02em;
+}
+
+.ecl-shell .ecl-deck {
+    margin: 0;
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ecl-text-muted);
+}
+
+/* Intro paragraphs */
+.ecl-shell .ecl-article-intro {
+    margin-bottom: 32px;
+}
+
+.ecl-shell .ecl-article-intro p {
+    margin: 0 0 1.1em;
+    color: var(--ecl-text);
+}
+
+/* ===== Two-column layout: sidebar 1/4 + content 3/4 ===== */
+.ecl-shell .ecl-layout {
+    display: grid;
+    grid-template-columns: var(--ecl-sidebar-width) var(--ecl-main-width);
+    gap: 40px;
+    align-items: start;
+}
+
+.ecl-shell .ecl-sidebar {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+}
+
+.ecl-shell .ecl-main {
+    min-width: 0;
+}
+
+/* Audio-only shortcode shell */
+.ecl-shell.ecl-shell--audio-only {
+    padding: 0;
+}
+
+.ecl-shell.ecl-shell--audio-only .ecl-audio-widget {
+    margin-bottom: 0;
+}
+
+/* ===== Audio widget ===== */
+.ecl-shell .ecl-audio-widget {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    background: var(--ecl-bg);
+    border: 1px solid var(--ecl-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.ecl-shell .ecl-audio-brand {
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ecl-shell .ecl-audio-logo {
+    max-width: 68px;
+    max-height: 68px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.ecl-shell .ecl-play-btn {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ecl-teal);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 0;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.ecl-shell .ecl-play-btn:hover {
+    background: var(--ecl-teal-dark);
+    transform: scale(1.04);
+}
+
+.ecl-shell .ecl-play-btn .ecl-play-icon,
+.ecl-shell .ecl-play-btn .ecl-pause-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.ecl-shell .ecl-play-btn .ecl-icon {
+    display: block;
+    font-size: 2.0rem;
+    margin: 0;
+}
+
+.ecl-shell .ecl-play-btn .ecl-pause-icon .ecl-icon {
+    font-size: 2.0rem;
+}
+
+.ecl-shell .ecl-audio-main {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding-top: 22px;
+    padding-bottom: 16px;
+}
+
+.ecl-shell .ecl-audio-heading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    color: var(--ecl-grey);
+    font-weight: 500;
+    font-size: 1.0rem;
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+.ecl-shell .ecl-audio-heading .ecl-icon {
+    font-size: 1.25rem;
+    color: var(--ecl-grey-light);
+    flex-shrink: 0;
+}
+
+.ecl-shell .ecl-audio-time {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ecl-grey-light);
+    line-height: 1;
+}
+
+.ecl-shell .ecl-audio-time-sep {
+    opacity: 0.7;
+}
+
+.ecl-shell .ecl-waveform {
+    position: relative;
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    outline: none;
+}
+
+.ecl-shell .ecl-waveform:focus-visible {
+    box-shadow: 0 0 0 3px rgba(13, 143, 138, 0.25);
+}
+
+.ecl-shell .ecl-waveform-bars {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    height: 100%;
+    width: 100%;
+}
+
+.ecl-shell .ecl-bar {
+    flex: 1 1 0;
+    align-self: center;
+    min-width: 2px;
+    max-width: 5px;
+    border-radius: 4px;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.ecl-shell .ecl-bar.is-filled {
+    background: var(--ecl-teal);
+    border: none;
+}
+
+.ecl-shell .ecl-bar.is-empty {
+    background: transparent;
+    border: 1.5px solid var(--ecl-teal);
+}
+
+.ecl-shell .ecl-speed-btn {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ecl-grey-light);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 4px;
+    font-family: inherit;
+    min-width: 32px;
+    text-align: center;
+    transition: color 0.2s;
+}
+
+.ecl-shell .ecl-speed-btn:hover {
+    color: var(--ecl-teal);
+}
+
+.ecl-shell .ecl-audio-el {
+    display: none !important;
+}
+
+/* Sidebar nav — "In This Article" tabs */
+.ecl-shell .ecl-toc {
+    background: var(--ecl-toc-bg);
+    border-radius: 12px;
+    padding: 18px 16px;
+    margin: 0;
+}
+
+.ecl-shell .ecl-toc-title {
+    margin: 0 0 14px;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ecl-text);
+}
+
+.ecl-shell .ecl-toc-list,
+.ecl-shell .ecl-toc-sub {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ecl-shell .ecl-toc-list > li {
+    margin: 0 0 4px;
+}
+
+.ecl-shell .ecl-toc-sub {
+    margin: 4px 0 8px;
+    padding-left: 10px;
+    border-left: 2px solid var(--ecl-border);
+}
+
+.ecl-shell .ecl-toc-sub li {
+    margin: 0 0 2px;
+}
+
+.ecl-shell .ecl-toc-link {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: var(--ecl-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ecl-shell .ecl-toc-sub .ecl-toc-link {
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.ecl-shell .ecl-toc-link:hover {
+    color: var(--ecl-link);
+    background: rgba(13, 143, 138, 0.08);
+}
+
+.ecl-shell .ecl-toc-link.is-active {
+    color: var(--ecl-link);
+    background: rgba(13, 143, 138, 0.12);
+    font-weight: 600;
+}
+
+.ecl-shell .ecl-toc-sub .ecl-toc-link.is-active {
+    font-weight: 600;
+}
+
+/* Sections */
+.ecl-shell .ecl-section {
+    margin-bottom: 40px;
+}
+
+/* Heading anchor links — Babylist-style permalink */
+.ecl-shell .ecl-heading {
+    position: relative;
+    scroll-margin-top: 24px;
+}
+
+.ecl-shell h2.ecl-heading {
+    margin: 0 0 16px;
+    font-size: clamp(22px, 3.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ecl-text);
+    letter-spacing: -0.01em;
+}
+
+.ecl-shell h3.ecl-heading {
+    margin: 28px 0 12px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ecl-text);
+}
+
+.ecl-shell .ecl-heading-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline;
+}
+
+.ecl-shell .ecl-heading-link::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+    vertical-align: -2px;
+    opacity: 0;
+    background-color: var(--ecl-link);
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    transition: opacity 0.15s ease;
+}
+
+.ecl-shell .ecl-heading:hover .ecl-heading-link::before,
+.ecl-shell .ecl-heading-link:focus-visible::before {
+    opacity: 1;
+}
+
+.ecl-shell .ecl-heading-link:hover,
+.ecl-shell .ecl-heading-link:focus-visible {
+    color: var(--ecl-link);
+    outline: none;
+}
+
+/* Highlight target section when linked from TOC */
+.ecl-shell .ecl-heading:target .ecl-heading-link::before {
+    opacity: 1;
+}
+
+.ecl-shell .ecl-section > p:first-of-type {
+    margin-top: 0;
+}
+
+.ecl-shell .ecl-section p {
+    margin: 0 0 1.1em;
+    color: var(--ecl-text);
+}
+
+.ecl-shell .ecl-note {
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: var(--ecl-toc-bg);
+    border-left: 4px solid var(--ecl-link);
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    color: var(--ecl-text-muted);
+}
+
+/* Checklists */
+.ecl-shell .ecl-checklist {
+    margin: 0 0 1.2em;
+    padding: 0;
+    list-style: none;
+}
+
+.ecl-shell .ecl-checklist li {
+    position: relative;
+    padding: 10px 0 10px 28px;
+    line-height: 1.2;
+}
+
+.ecl-shell .ecl-checklist li:last-child {
+    border-bottom: 0;
+}
+
+.ecl-shell .ecl-checklist li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ecl-link);
+}
+
+/* Links inside checklist items */
+.ecl-shell .ecl-checklist--links a {
+    color: var(--ecl-link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(13, 143, 138, 0.35);
+    text-underline-offset: 2px;
+}
+
+.ecl-shell .ecl-checklist--links a:hover {
+    color: var(--ecl-link-hover);
+    text-decoration-color: var(--ecl-link-hover);
+}
+
+.ecl-shell a {
+    color: var(--ecl-link);
+}
+
+.ecl-shell a:hover {
+    color: var(--ecl-link-hover);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .ecl-shell .ecl-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .ecl-shell .ecl-sidebar {
+        position: static;
+    }
+
+    .ecl-shell .ecl-toc {
+        padding: 16px 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    .ecl-shell {
+        font-size: 16px;
+    }
+
+    .ecl-shell h3.ecl-heading {
+        font-size: 18px;
+    }
+
+    .ecl-shell .ecl-audio-widget {
+        flex-wrap: wrap;
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .ecl-shell .ecl-audio-main {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .ecl-shell .ecl-speed-btn {
+        margin-left: auto;
+    }
+
+    .ecl-shell .ecl-waveform {
+        height: 36px;
+    }
+}
