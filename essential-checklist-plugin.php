@@ -20,6 +20,7 @@ define('ECL_CONTENT_HTML', ECL_PLUGIN_PATH . 'assets/html/hospital-checklist-con
 define('ECL_DEFAULT_AUDIO', ECL_PLUGIN_PATH . 'assets/essential.mp3');
 define('ECL_DEFAULT_LOGO', ECL_PLUGIN_PATH . 'assets/logo.webp');
 define('ECL_AUDIO_PLACEHOLDER', '<!-- ECL_AUDIO_WIDGET -->');
+define('ECL_HEADER_ACTIONS_PLACEHOLDER', '<!-- ECL_HEADER_ACTIONS -->');
 
 /* -------------------------------------------------------------------------
  * Settings
@@ -31,6 +32,8 @@ function ecl_default_settings()
         'audio_url' => '',
         'logo_url' => '',
         'listen_label' => 'Listen Now',
+        'spreadsheet_url' => '',
+        'print_pdf_url' => '',
     ];
 }
 
@@ -53,6 +56,8 @@ function ecl_sanitize_settings($input)
         'audio_url' => esc_url_raw($input['audio_url'] ?? ''),
         'logo_url' => esc_url_raw($input['logo_url'] ?? ''),
         'listen_label' => sanitize_text_field($input['listen_label'] ?? $defaults['listen_label']),
+        'spreadsheet_url' => esc_url_raw($input['spreadsheet_url'] ?? ''),
+        'print_pdf_url' => esc_url_raw($input['print_pdf_url'] ?? ''),
     ];
 }
 
@@ -108,6 +113,106 @@ function ecl_resolve_media_url($url, $fallbackRelativePath)
     return esc_url(ecl_plugin_asset_url($fallbackRelativePath));
 }
 
+/**
+ * Resolve a header action icon from assets/img/.
+ *
+ * @param string $action spreadsheet|print
+ */
+function ecl_header_icon_url($action)
+{
+    $action = sanitize_key((string) $action);
+    $candidates = [
+        'spreadsheet' => ['icon-excel'],
+        'print' => ['icon-print'],
+    ];
+
+    if (!isset($candidates[$action])) {
+        return '';
+    }
+
+    $extensions = ['png', 'webp', 'svg', 'jpg', 'jpeg'];
+
+    foreach ($candidates[$action] as $basename) {
+        foreach ($extensions as $ext) {
+            $url = ecl_plugin_asset_url('assets/img/' . $basename . '.' . $ext);
+            if ($url !== '') {
+                return esc_url($url);
+            }
+        }
+    }
+
+    return '';
+}
+
+/**
+ * Spreadsheet + Print action buttons below the article header.
+ * Style: coral pillow icon + underlined label (Babylist-style).
+ */
+function ecl_render_header_actions()
+{
+    $settings = ecl_get_settings();
+    $spreadsheetUrl = trim((string) $settings['spreadsheet_url']);
+    $printPdfUrl = trim((string) $settings['print_pdf_url']);
+
+    if ($spreadsheetUrl === '' && $printPdfUrl === '') {
+        return '';
+    }
+
+    $printIcon = ecl_header_icon_url('print');
+    $spreadsheetIcon = ecl_header_icon_url('spreadsheet');
+
+    ob_start();
+    ?>
+    <div class="ecl-header-actions" data-ecl-header-actions>
+		<?php if ($printPdfUrl !== '') : ?>
+            <a class="ecl-action-btn" href="<?php echo esc_url($printPdfUrl); ?>" target="_blank" rel="noopener noreferrer">
+                <span class="ecl-action-icon<?php echo $printIcon !== '' ? ' ecl-action-icon--img' : ''; ?>" aria-hidden="true">
+                    <?php if ($printIcon !== '') : ?>
+                        <img src="<?php echo $printIcon; ?>" alt="" width="44" height="44" loading="lazy" decoding="async">
+                    <?php else : ?>
+                        <?php echo ecl_inline_action_icon('print'); ?>
+                    <?php endif; ?>
+                </span>
+                <span class="ecl-action-label"><?php esc_html_e('Download', 'essential-checklist-plugin'); ?></span>
+            </a>
+        <?php endif; ?>
+        <?php if ($spreadsheetUrl !== '') : ?>
+            <a class="ecl-action-btn" href="<?php echo esc_url($spreadsheetUrl); ?>" target="_blank" rel="noopener noreferrer">
+                <span class="ecl-action-icon<?php echo $spreadsheetIcon !== '' ? ' ecl-action-icon--img' : ''; ?>" aria-hidden="true">
+                    <?php if ($spreadsheetIcon !== '') : ?>
+                        <img src="<?php echo $spreadsheetIcon; ?>" alt="" width="44" height="44" loading="lazy" decoding="async">
+                    <?php else : ?>
+                        <?php echo ecl_inline_action_icon('spreadsheet'); ?>
+                    <?php endif; ?>
+                </span>
+                <span class="ecl-action-label"><?php esc_html_e('Spreadsheet', 'essential-checklist-plugin'); ?></span>
+            </a>
+        <?php endif; ?>
+    </div>
+    <?php
+
+    return (string) ob_get_clean();
+}
+
+/**
+ * White-stroke SVG icons used inside the coral action pills.
+ */
+function ecl_inline_action_icon($name)
+{
+    $attrs = ' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22"'
+        . ' fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+        . ' aria-hidden="true" focusable="false"';
+
+    switch ($name) {
+        case 'print':
+            return '<svg' . $attrs . '><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 14h12v7H6z"/><circle cx="17" cy="12.5" r="0.6" fill="#ffffff" stroke="none"/></svg>';
+        case 'spreadsheet':
+            return '<svg' . $attrs . '><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="8" y1="18" x2="13" y2="18"/></svg>';
+    }
+
+    return '';
+}
+
 function ecl_icon($name, $extraClass = '')
 {
     $class = trim('ecl-icon ecl-icon-' . $name . ' ' . $extraClass);
@@ -132,6 +237,7 @@ function ecl_icon($name, $extraClass = '')
  */
 function ecl_render_audio_widget($atts = [])
 {
+   
     $audioUrl = ecl_resolve_media_url($atts['audio_url'] ?? '', 'assets/essential.mp3');
     $logoUrl = ecl_resolve_media_url($atts['logo_url'] ?? '', 'assets/logo.webp');
     $listenLabel = sanitize_text_field($atts['listen_label'] ?? 'Listen Now');
@@ -216,13 +322,28 @@ function ecl_prepare_checklist_html($atts)
 
     $showAudio = ecl_truthy($atts['show_audio'] ?? 'yes');
     $audioMarkup = $showAudio ? ecl_render_audio_widget($atts) : '';
+    $headerActionsMarkup = ecl_render_header_actions();
 
     if (strpos($html, ECL_AUDIO_PLACEHOLDER) !== false) {
-        return str_replace(ECL_AUDIO_PLACEHOLDER, $audioMarkup, $html);
+        $html = str_replace(ECL_AUDIO_PLACEHOLDER, $audioMarkup, $html);
+    } elseif ($audioMarkup !== '') {
+        $html = $audioMarkup . $html;
     }
 
-    if ($audioMarkup !== '') {
-        return $audioMarkup . $html;
+    if (strpos($html, ECL_HEADER_ACTIONS_PLACEHOLDER) !== false) {
+        return str_replace(ECL_HEADER_ACTIONS_PLACEHOLDER, $headerActionsMarkup, $html);
+    }
+
+    if ($headerActionsMarkup !== '') {
+        $replaced = preg_replace(
+            '#(</header>\s*)#i',
+            '$1' . $headerActionsMarkup,
+            $html,
+            1
+        );
+        if (is_string($replaced)) {
+            $html = $replaced;
+        }
     }
 
     return $html;
@@ -455,6 +576,31 @@ function ecl_render_settings_page()
                         <input type="text" class="regular-text" id="ecl-listen-label"
                             name="<?php echo esc_attr(ECL_OPTION_KEY); ?>[listen_label]"
                             value="<?php echo esc_attr($settings['listen_label']); ?>">
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="ecl-spreadsheet-url"><?php esc_html_e('Spreadsheet URL', 'essential-checklist-plugin'); ?></label></th>
+                    <td>
+                        <input type="url" class="large-text" id="ecl-spreadsheet-url"
+                            name="<?php echo esc_attr(ECL_OPTION_KEY); ?>[spreadsheet_url]"
+                            value="<?php echo esc_attr($settings['spreadsheet_url']); ?>"
+                            placeholder="https://docs.google.com/spreadsheets/d/...">
+                        <p class="description">
+                            <?php esc_html_e('Optional. If set, a “Spreadsheet” action button is shown above the article. Leave blank to hide it.', 'essential-checklist-plugin'); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><label for="ecl-print-pdf-url"><?php esc_html_e('Print PDF URL', 'essential-checklist-plugin'); ?></label></th>
+                    <td>
+                        <input type="url" class="large-text" id="ecl-print-pdf-url"
+                            name="<?php echo esc_attr(ECL_OPTION_KEY); ?>[print_pdf_url]"
+                            value="<?php echo esc_attr($settings['print_pdf_url']); ?>"
+                            placeholder="https://yoursite.com/wp-content/uploads/checklist.pdf">
+                        <button type="button" class="button ecl-media-btn" data-target="ecl-print-pdf-url"><?php esc_html_e('Media Library', 'essential-checklist-plugin'); ?></button>
+                        <p class="description">
+                            <?php esc_html_e('Optional. If set, the Print button opens this PDF in a new tab. Leave blank to hide the Print button.', 'essential-checklist-plugin'); ?>
+                        </p>
                     </td>
                 </tr>
             </table>

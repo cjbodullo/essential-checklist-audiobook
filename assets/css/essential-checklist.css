@@ -3,7 +3,7 @@
  * Scoped under .ecl-shell
  * ========================================================================= */
 
-.ecl-shell {
+ .ecl-shell {
     --ecl-max-width: 1200px;
     --ecl-sidebar-width: 25%;
     --ecl-main-width: 75%;
@@ -18,6 +18,8 @@
     --ecl-teal-dark: #0a6f6b;
     --ecl-grey: #6b7280;
     --ecl-grey-light: #9ca3af;
+    --ecl-coral: #f88b82;
+    --ecl-coral-dark: #f56d62;
 
     max-width: var(--ecl-max-width);
     margin: 0 auto;
@@ -59,8 +61,8 @@
 
 /* Header — like Babylist hero */
 .ecl-shell .ecl-article-header {
-    margin-bottom: 28px;
-    border-bottom: 1px solid var(--ecl-border);
+    margin-bottom: 16px;
+    border-bottom: 0;
 }
 
 .ecl-shell .ecl-kicker {
@@ -79,6 +81,156 @@
     line-height: 1.2;
     color: var(--ecl-text);
     letter-spacing: -0.02em;
+}
+
+/* Action buttons below article header (Spreadsheet, Print) */
+.ecl-shell .ecl-header-actions {
+    margin: 32px 0 20px;
+    padding-top: 28px;
+    border-top: 1px solid var(--ecl-border);
+}
+
+.ecl-shell .ecl-action-btn {
+    display: block;
+    overflow: hidden;
+    min-height: 38px;
+    padding: 0;
+    margin: 0 0 14px;
+    border: 0;
+    background: transparent;
+    color: var(--ecl-text);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.ecl-shell .ecl-action-btn:last-child {
+    margin-bottom: 0;
+}
+
+.ecl-shell a.ecl-action-btn,
+.ecl-shell a.ecl-action-btn:hover,
+.ecl-shell a.ecl-action-btn:focus-visible {
+    color: var(--ecl-text);
+    text-decoration: none;
+}
+
+.ecl-shell .ecl-action-btn:hover,
+.ecl-shell .ecl-action-btn:focus-visible {
+    outline: none;
+}
+
+.ecl-shell .ecl-action-btn:hover .ecl-action-label,
+.ecl-shell .ecl-action-btn:focus-visible .ecl-action-label {
+    color: #000;
+    font-weight: 600;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+}
+
+.ecl-shell .ecl-action-btn:hover .ecl-action-icon:not(.ecl-action-icon--img),
+.ecl-shell .ecl-action-btn:focus-visible .ecl-action-icon:not(.ecl-action-icon--img) {
+    background: var(--ecl-coral-dark);
+    box-shadow: 0 2px 8px rgb(248, 102, 91);
+}
+
+.ecl-shell .ecl-action-btn:hover .ecl-action-icon--img img,
+.ecl-shell .ecl-action-btn:focus-visible .ecl-action-icon--img img {
+    filter: brightness(1.2) contrast(1.15);
+}
+
+.ecl-shell .ecl-action-btn:focus-visible .ecl-action-icon {
+    box-shadow: 0 0 0 3px rgba(248, 139, 130);
+}
+
+.ecl-shell .ecl-action-icon {
+    float: left;
+    width: 38px;
+    height: 38px;
+    margin-right: 14px;
+    border-radius: 50%;
+    background: var(--ecl-coral);
+    color: #fff;
+    overflow: hidden;
+    text-align: center;
+    line-height: 38px;
+    transition: background 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.ecl-shell .ecl-action-icon--img {
+    width: 40px;
+    height: 40px;
+    border-radius: 0;
+    background: transparent;
+    line-height: 0;
+}
+
+.ecl-shell .ecl-action-icon img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    transition: filter 0.15s ease;
+}
+
+.ecl-shell .ecl-action-icon svg {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+.ecl-shell .ecl-action-label {
+    display: block;
+    line-height: 38px;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 1px;
+    white-space: nowrap;
+    transition: color 0.15s ease, font-weight 0.15s ease, text-decoration-thickness 0.15s ease;
+}
+
+@media (max-width: 640px) {
+    .ecl-shell .ecl-header-actions {
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+    }
+
+    .ecl-shell .ecl-action-btn {
+        font-size: 14px;
+        margin-bottom: 12px;
+        min-height: 32px;
+    }
+
+    .ecl-shell .ecl-action-icon {
+        width: 32px;
+        height: 32px;
+        margin-right: 12px;
+        line-height: 32px;
+    }
+
+    .ecl-shell .ecl-action-icon--img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .ecl-shell .ecl-action-icon img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .ecl-shell .ecl-action-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .ecl-shell .ecl-action-label {
+        line-height: 32px;
+    }
 }
 
 .ecl-shell .ecl-deck {
@@ -489,7 +641,7 @@
 .ecl-shell .ecl-checklist li {
     position: relative;
     padding: 10px 0 10px 28px;
-    line-height: 1.2;
+    line-height: 1;
 }
 
 .ecl-shell .ecl-checklist li:last-child {
@@ -542,6 +694,18 @@
 
     .ecl-shell .ecl-toc {
         padding: 16px 18px;
+    }
+}
+
+@media print {
+    .ecl-shell .ecl-sidebar,
+    .ecl-shell .ecl-header-actions,
+    .ecl-shell .ecl-audio-widget {
+        display: none !important;
+    }
+
+    .ecl-shell .ecl-layout {
+        display: block;
     }
 }
 
