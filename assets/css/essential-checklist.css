@@ -3,11 +3,11 @@
  * Scoped under .ecl-shell
  * ========================================================================= */
 
- .ecl-shell {
+.ecl-shell {
     --ecl-max-width: 1200px;
     --ecl-sidebar-width: 25%;
     --ecl-main-width: 75%;
-    --ecl-text: #1a1a1a;
+    --ecl-text: #096768;
     --ecl-text-muted: #5c5c5c;
     --ecl-link: #0d8f8a;
     --ecl-link-hover: #0a6f6b;
@@ -23,7 +23,7 @@
 
     max-width: var(--ecl-max-width);
     margin: 0 auto;
-    font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: inherit;
     color: var(--ecl-text);
     line-height: 1.7;
     font-size: 17px;
@@ -85,9 +85,9 @@
 
 /* Action buttons below article header (Spreadsheet, Print) */
 .ecl-shell .ecl-header-actions {
-    margin: 32px 0 20px;
-    padding-top: 28px;
-    border-top: 1px solid var(--ecl-border);
+    margin: 6px 0 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--ecl-border);
 }
 
 .ecl-shell .ecl-action-btn {
@@ -127,7 +127,6 @@
 
 .ecl-shell .ecl-action-btn:hover .ecl-action-label,
 .ecl-shell .ecl-action-btn:focus-visible .ecl-action-label {
-    color: #000;
     font-weight: 600;
     text-decoration-thickness: 2px;
     text-underline-offset: 2px;
