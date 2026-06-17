@@ -123,7 +123,7 @@ function ecl_header_icon_url($action)
     $action = sanitize_key((string) $action);
     $candidates = [
         'spreadsheet' => ['icon-excel'],
-        'print' => ['icon-print'],
+        'print' => ['icon-download'],
     ];
 
     if (!isset($candidates[$action])) {
@@ -280,7 +280,7 @@ function ecl_render_audio_widget($atts = [])
         <button type="button" class="ecl-speed-btn" data-ecl-speed aria-label="<?php esc_attr_e('Change playback speed', 'essential-checklist-plugin'); ?>">1x</button>
 
         <audio class="ecl-audio-el" data-ecl-audio-el preload="metadata">
-            <source src="<?php echo $audioUrl; ?>" type="audio/mpeg">
+            <source controls src="<?php echo $audioUrl; ?>" type="audio/mpeg">
         </audio>
     </div>
     <?php

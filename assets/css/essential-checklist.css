@@ -136,7 +136,6 @@
 .ecl-shell .ecl-action-btn:hover .ecl-action-icon:not(.ecl-action-icon--img),
 .ecl-shell .ecl-action-btn:focus-visible .ecl-action-icon:not(.ecl-action-icon--img) {
     background: var(--ecl-coral-dark);
-    box-shadow: 0 2px 8px rgb(248, 102, 91);
 }
 
 .ecl-shell .ecl-action-btn:hover .ecl-action-icon--img img,

@@ -241,8 +241,16 @@
         initNav(shell);
     }
 
+    function reloadAllAudio() {
+        setTimeout(function () {
+            document.querySelectorAll('.ecl-audio-el').forEach(a => a.load());
+            console.log('-audio loaded-');
+        }, 500);
+    }
+
     function boot() {
         document.querySelectorAll('.ecl-shell').forEach(initShell);
+        reloadAllAudio();
     }
 
     if (document.readyState === 'loading') {
